@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đặt bàn Atispho | Phở Atiso Đà Lạt</title>
+<meta name="description" content="Đặt bàn và chọn món trước tại Atispho, quán phở atiso ở khu quy hoạch Phạm Hồng Thái, Đà Lạt.">
+<!-- Đang chạy thử nên chặn Google. XÓA dòng dưới khi mở cho khách. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#76231F">
+<script>
+/* DÁN LINK WEB APP CỦA APPS SCRIPT VÀO ĐÂY (kết thúc bằng /exec). Để trống thì trang chạy thử với menu ghi sẵn bên dưới. */
+var API = '';
+</script>
+<link rel="icon" href="../img/icon.png">
+<link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+<style>
+:root{--dam:#4A1714;--nhan:#76231F;--nen:#FEF5EB;--the:#FFFAF4;--vien:#E6D3C3;--o:#9A7468}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--nen);color:var(--dam);font:16px/1.5 Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+header{text-align:center;padding-bottom:4px}
+.nen{display:block;width:100%;height:auto;max-width:760px;margin:0 auto}
+.logo{display:block;width:124px;height:124px;margin:-62px auto 10px;position:relative}
+h1{margin:0;font-size:29px;line-height:1.2;color:var(--nhan)}
+header p{margin:6px 16px 0;font-size:16px}
+main{max-width:640px;margin:0 auto;padding:0 16px}
+h2{font-size:21px;line-height:1.3;margin:30px 0 12px;color:var(--nhan)}
+small{font-weight:400;font-size:14px}
+.mon{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--vien);padding:10px 0}
+.mon img{width:88px;height:88px;object-fit:cover;flex:none}
+.mon .ten{flex:1;min-width:0}
+.mon b{display:block;line-height:1.3}
+.gia{color:var(--nhan);font-weight:700}
+.ghe .anh{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ghe .anh img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+.ghe a{color:var(--nhan);font-weight:600;display:inline-block;padding:4px 0}
+details{border-top:1px solid var(--vien)}
+summary{display:flex;align-items:center;min-height:52px;font-weight:700;font-size:17px;cursor:pointer;list-style:none;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary small{flex:1}
+summary::after{content:"+";font-size:24px;color:var(--nhan)}
+details[open] summary::after{content:"−"}
+.luoi{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ca{grid-column:1/-1}
+label{display:block;font-weight:600;margin-bottom:4px}
+input,select{width:100%;min-width:0;min-height:48px;padding:10px 12px;font:inherit;color:inherit;background:var(--the);border:1px solid var(--o);border-radius:8px}
+.sl{display:flex;align-items:center;flex:none}
+.sl button{width:44px;height:44px;border:1px solid var(--nhan);border-radius:8px;background:none;color:var(--nhan);font:700 20px/1 inherit;font-size:20px;cursor:pointer}
+.sl output{min-width:32px;text-align:center;font-weight:700}
+.bao{background:var(--the);border:1px solid var(--vien);border-radius:10px;padding:12px 14px;margin:16px 0 0}
+.loi{border-color:var(--nhan);color:var(--nhan);font-weight:600}
+.rieng{font-size:14px;margin:16px 0}
+.bay{position:absolute;left:-9999px}
+.day{position:fixed;left:0;right:0;bottom:0;background:var(--nen);border-top:1px solid var(--vien);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.day div{max-width:608px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.day span{flex:1;font-size:15px;line-height:1.35}
+.nut{border:0;border-radius:8px;background:var(--nhan);color:#fff;font:inherit;font-weight:700;padding:14px 20px;cursor:pointer}
+.nut:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--dam);outline-offset:2px}
+#xong{text-align:center;padding-top:32px}
+#xong pre{font:inherit;white-space:pre-wrap;text-align:left}
+</style>
+</head>
+<body>
+<header>
+  <img class="nen" src="../img/mat-tien.webp" width="1280" height="835" alt="Mặt tiền quán Atispho ở khu quy hoạch Phạm Hồng Thái, Đà Lạt" fetchpriority="high">
+  <img class="logo" src="../img/logo.webp" width="124" height="124" alt="Logo Atispho, phở atiso Đà Lạt chính gốc">
+  <h1>Đặt bàn Atispho</h1><p>Tư duy lách, phá cách phở Việt</p>
+</header>
+<main>
+<p class="bao" id="thu" hidden>Trang đang chạy thử. Đơn gửi ở đây không tới quán.</p>
+<form id="f" novalidate>
+  <h2>1. Tên và số điện thoại <small lang="en">Contact</small></h2>
+  <div class="luoi">
+    <div class="ca"><label for="ten">Tên <small lang="en">Name</small></label><input id="ten" autocomplete="name" maxlength="60" required></div>
+    <div class="ca"><label for="sdt">Số điện thoại <small lang="en">Phone</small></label><input id="sdt" type="tel" autocomplete="tel" maxlength="20" required></div>
+  </div>
+  <h2>2. Ngày giờ ghé <small lang="en">Date and time</small></h2>
+  <div class="luoi">
+    <div><label for="ngay">Ngày <small lang="en">Date</small></label><input id="ngay" type="date" required></div>
+    <div><label for="gio">Giờ đến <small lang="en">Time</small></label><select id="gio" required></select></div>
+  </div>
+  <h2 id="h3k">3. Số khách <small lang="en">Guests</small></h2>
+  <div>
+    <div><input id="khach" aria-labelledby="h3k" type="number" inputmode="numeric" min="1" value="2" required></div>
+  </div>
+  <div class="bay" aria-hidden="true"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></div>
+  <h2>4. Thực đơn <small lang="en">Choose your dishes</small></h2>
+  <div id="menu"><p>Đang tải menu…</p></div>
+  <p class="rieng">Quán dùng tên và số điện thoại của bạn để xác nhận và phục vụ lượt đặt bàn này.</p>
+  <p class="bao loi" id="loi" role="alert" hidden></p>
+</form>
+<section id="xong" tabindex="-1" hidden>
+  <h2 id="xongTieuDe">Quán đã nhận yêu cầu</h2>
+  <p id="xongChu">Nhân viên sẽ gọi cho bạn để xác nhận bàn.<br><span lang="en">We received your request and will call to confirm.</span></p>
+  <pre class="bao" id="tom"></pre>
+</section>
+<section class="ghe">
+  <h2>Đường tới quán <small lang="en">Find us</small></h2>
+  <div class="anh"><img src="../img/buoi-toi.webp" width="800" height="576" alt="Biển hiệu Atispho sáng đèn buổi tối" loading="lazy"><img src="../img/bien-chi-duong.webp" width="418" height="314" alt="Biển chỉ đường Atispho màu đỏ nâu, còn 600m" loading="lazy"></div>
+  <p>H19-20 KQH Phạm Hồng Thái, P10, Đà Lạt<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Atispho+Ph%E1%BB%9F+Atiso+%C4%90%C3%A0+L%E1%BA%A1t">Mở Google Maps</a></p>
+  <p>Hotline: <a href="tel:0868000419">0868.000.419</a> hoặc <a href="tel:0868600780">0868.600.780</a></p>
+</section>
+</main>
+<div class="day" id="day"><div><span id="tong" aria-live="polite">Chưa chọn món</span><button class="nut" form="f" id="gui">Gửi đặt bàn</button></div></div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, gioHang={}, menu=[], cd={nhan:true,som:'06:15',muon:'19:30',toiDa:30,dienThoai:'0868.000.419',batBuocMon:true};
+  var id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
+  var tien=function(n){return n.toLocaleString('vi-VN')+'đ'};
+  // Giờ Việt Nam, dù điện thoại khách để múi giờ khác
+  var vn=function(them){return new Date(Date.now()+7*36e5+(them||0)*864e5).toISOString()};
+  function el(t,c,s){var e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e}
+  function baoLoi(s,o){$('loi').textContent=s;$('loi').hidden=!s;if(s){if(o)$(o).focus();else $('loi').scrollIntoView({block:'center'})}}
+
+  function veGio(){
+    var cu=$('gio').value,p=function(s){return s.slice(0,2)*60+ +s.slice(3)},hn=$('ngay').value===vn().slice(0,10)?p(vn().slice(11,16)):-1;
+    $('gio').textContent='';$('gio').append(new Option('Chọn giờ',''));
+    for(var m=p(cd.som);m<=p(cd.muon);m+=15)if(m>hn){var t=('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2);$('gio').append(new Option(t,t))}
+    $('gio').value=cu;if($('gio').selectedIndex<0)$('gio').selectedIndex=0;
+  }
+  function tinh(){
+    var n=0,t=0;menu.forEach(function(m){var s=gioHang[m.ten]||0;n+=s;t+=s*m.gia});
+    $('tong').textContent=n?n+' món, tạm tính '+tien(t):'Chưa chọn món';
+  }
+  function veMenu(){
+    var h=$('menu'),nhom='';h.textContent='';
+    if(!menu.length){h.append(el('p','','Menu đang được cập nhật. Bạn vẫn đặt bàn được, quán sẽ hỏi món khi gọi xác nhận.'));return}
+    var ds=[];menu.forEach(function(m){if(ds.indexOf(m.nhom)<0)ds.push(m.nhom)});
+    ds.forEach(function(g){
+      var k=el('details'),sm=el('summary','',g),cac=menu.filter(function(m){return m.nhom===g});
+      sm.append(el('small','',cac.length+' món'));k.append(sm);k.open=cac.some(function(m){return m.anh});h.append(k);
+      cac.forEach(function(m){
+        var d=el('div','mon'),t=el('div','ten');
+        if(/^(https:\/\/.+|[\w-]+\.(webp|jpg|png))$/.test(m.anh)){var a=el('img');a.src=(m.anh.indexOf('https')?'../img/':'')+m.anh;a.width=a.height=88;a.alt='';a.loading='lazy';d.append(a)}
+        t.append(el('b','',m.ten));if(m.en){var e=el('small','',m.en);e.lang='en';t.append(e,el('br'))}
+        t.append(el('span','gia',tien(m.gia)));d.append(t);
+        if(!m.con)d.append(el('span','','Hết món'));
+        else{
+          var s=el('div','sl'),tru=el('button','','−'),o=el('output','','0'),cong=el('button','','+');
+          tru.type=cong.type='button';tru.setAttribute('aria-label','Bớt '+m.ten);cong.setAttribute('aria-label','Thêm '+m.ten);
+          var doi=function(k){gioHang[m.ten]=Math.min(99,Math.max(0,(gioHang[m.ten]||0)+k));o.textContent=gioHang[m.ten];if(!gioHang[m.ten])cong.focus();tru.hidden=o.hidden=!gioHang[m.ten];tinh();baoLoi('')};
+          tru.onclick=function(){doi(-1)};cong.onclick=function(){doi(1)};tru.hidden=o.hidden=true;s.append(tru,o,cong);d.append(s);
+        }
+        k.append(d);
+      });
+    });
+  }
+  function dung(){
+    veGio();veMenu();tinh();$('khach').max=cd.toiDa;
+    if(!cd.nhan){$('gui').disabled=true;baoLoi('Quán đang tạm ngưng nhận đặt bàn qua web.'+(cd.dienThoai?' Vui lòng gọi '+cd.dienThoai+'.':''))}
+  }
+
+  $('ngay').min=$('ngay').value=vn().slice(0,10);$('ngay').max=vn(59).slice(0,10);$('ngay').onchange=veGio;veGio();
+  if(!API){
+    $('thu').hidden=false;$('xongTieuDe').textContent='Gửi thử thành công';$('xongChu').textContent='Đây là bản chạy thử. Đơn này không tới quán.';
+    menu=[{"nhom": "Phở sườn", "ten": "Tô đặc biệt", "en": "Special bowl", "gia": 109000, "anh": "dac-biet.webp", "con": true},
+{"nhom": "Phở sườn", "ten": "Phở sườn bò", "en": "Beef rib", "gia": 79000, "anh": "suon-bo.webp", "con": true},
+{"nhom": "Phở sườn", "ten": "Phở sườn tái", "en": "Rib, rare beef", "gia": 89000, "anh": "suon-tai.webp", "con": true},
+{"nhom": "Phở sườn", "ten": "Phở sườn nạm", "en": "Rib, flank", "gia": 89000, "anh": "suon-nam.webp", "con": true},
+{"nhom": "Phở sườn", "ten": "Phở sườn gân", "en": "Rib, tendon", "gia": 89000, "anh": "suon-gan.webp", "con": true},
+{"nhom": "Phở sườn", "ten": "Phở sườn tái nạm", "en": "Rib, rare beef, flank", "gia": 99000, "anh": "suon-tai-nam.webp", "con": true},
+{"nhom": "Phở sườn", "ten": "Phở sườn tái gân", "en": "Rib, rare beef, tendon", "gia": 99000, "anh": "suon-tai-gan.webp", "con": true},
+{"nhom": "Phở sườn", "ten": "Phở sườn nạm gân", "en": "Rib, flank, tendon", "gia": 99000, "anh": "suon-nam-gan.webp", "con": true},
+{"nhom": "Phở bò", "ten": "Phở bò tái", "en": "Rare beef", "gia": 49000, "anh": "bo-tai.webp", "con": true},
+{"nhom": "Phở bò", "ten": "Phở bò nạm", "en": "Flank", "gia": 49000, "anh": "bo-nam.webp", "con": true},
+{"nhom": "Phở bò", "ten": "Phở bò gân", "en": "Tendon", "gia": 49000, "anh": "bo-gan.webp", "con": true},
+{"nhom": "Phở bò", "ten": "Phở bò tái nạm", "en": "Rare beef, flank", "gia": 59000, "anh": "bo-tai-nam.webp", "con": true},
+{"nhom": "Phở bò", "ten": "Phở bò tái gân", "en": "Rare beef, tendon", "gia": 59000, "anh": "bo-tai-gan.webp", "con": true},
+{"nhom": "Phở bò", "ten": "Phở bò nạm gân", "en": "Flank, tendon", "gia": 59000, "anh": "bo-nam-gan.webp", "con": true},
+{"nhom": "Phở bò", "ten": "Phở tái nạm gân", "en": "Rare beef, flank, tendon", "gia": 69000, "anh": "tai-nam-gan.webp", "con": true},
+{"nhom": "Món thêm", "ten": "Sườn thêm", "en": "Extra rib", "gia": 59000, "anh": "", "con": true},
+{"nhom": "Món thêm", "ten": "Chén trứng thêm", "en": "Extra egg bowl", "gia": 10000, "anh": "", "con": true},
+{"nhom": "Món thêm", "ten": "Topping khác thêm", "en": "Other extra topping", "gia": 19000, "anh": "", "con": true},
+{"nhom": "Cà phê", "ten": "Cà phê đen", "en": "Black coffee", "gia": 25000, "anh": "", "con": true},
+{"nhom": "Cà phê", "ten": "Cà phê sữa", "en": "Coffee with condensed milk", "gia": 29000, "anh": "", "con": true},
+{"nhom": "Cà phê", "ten": "Bạc xỉu", "en": "Milky white coffee", "gia": 30000, "anh": "", "con": true},
+{"nhom": "Cà phê", "ten": "Cà phê sữa tươi", "en": "Coffee with fresh milk", "gia": 30000, "anh": "", "con": true},
+{"nhom": "Cà phê", "ten": "Cà phê kem muối", "en": "Salted cream coffee (best seller)", "gia": 35000, "anh": "", "con": true},
+{"nhom": "Nước ép", "ten": "Nước ép dưa hấu", "en": "Watermelon juice", "gia": 29000, "anh": "", "con": true},
+{"nhom": "Nước ép", "ten": "Nước ép thơm", "en": "Pineapple juice", "gia": 29000, "anh": "", "con": true},
+{"nhom": "Nước ép", "ten": "Nước ép chanh dây", "en": "Passion fruit juice", "gia": 29000, "anh": "", "con": true},
+{"nhom": "Nước ép", "ten": "Nước ép cam", "en": "Orange juice", "gia": 29000, "anh": "", "con": true},
+{"nhom": "Trà", "ten": "Trà atiso đỏ", "en": "Red artichoke (hibiscus) tea", "gia": 29000, "anh": "", "con": true},
+{"nhom": "Trà", "ten": "Trà sữa Thái xanh", "en": "Thai green milk tea", "gia": 29000, "anh": "", "con": true},
+{"nhom": "Trà", "ten": "Trà sữa Thái đỏ", "en": "Thai red milk tea", "gia": 29000, "anh": "", "con": true},
+{"nhom": "Trà", "ten": "Trà tắc", "en": "Kumquat tea", "gia": 29000, "anh": "", "con": true},
+{"nhom": "Trà", "ten": "Trà tắc Thái xanh", "en": "Thai green kumquat tea", "gia": 29000, "anh": "", "con": true},
+{"nhom": "Trà", "ten": "Trà đào", "en": "Peach tea", "gia": 29000, "anh": "", "con": true},
+{"nhom": "Trà", "ten": "Trà vải", "en": "Lychee tea", "gia": 29000, "anh": "", "con": true},
+{"nhom": "Nước ngọt", "ten": "Coca", "en": "Coke", "gia": 20000, "anh": "", "con": true},
+{"nhom": "Nước ngọt", "ten": "Sprite", "en": "Sprite", "gia": 20000, "anh": "", "con": true},
+{"nhom": "Nước ngọt", "ten": "Bò húc", "en": "Red Bull", "gia": 20000, "anh": "", "con": true},
+{"nhom": "Nước ngọt", "ten": "Sting", "en": "Sting energy drink", "gia": 20000, "anh": "", "con": true},
+{"nhom": "Nước ngọt", "ten": "Nước suối", "en": "Bottled water", "gia": 10000, "anh": "", "con": true},
+{"nhom": "Tráng miệng", "ten": "Panna cotta", "en": "Panna cotta", "gia": 16000, "anh": "", "con": true},
+{"nhom": "Tráng miệng", "ten": "Sữa chua phô mai", "en": "Cheese yogurt", "gia": 12000, "anh": "", "con": true}];dung();
+  }else fetch(API).then(function(r){return r.json()}).then(function(r){if(!r.ok)throw 0;menu=r.menu;cd=r.caiDat;dung()})
+    .catch(function(){$('menu').textContent='Chưa tải được menu. Bạn vẫn đặt bàn được, quán sẽ hỏi món khi gọi xác nhận.'});
+
+  $('f').onsubmit=function(ev){
+    ev.preventDefault();baoLoi('');
+    var v=function(i){return $(i).value.trim()},k=+v('khach');
+    if(!v('ten'))return baoLoi('Vui lòng nhập tên.','ten');
+    if(!/^(0\d{9}|\+\d{8,15})$/.test(v('sdt').replace(/[^\d+]/g,'')))return baoLoi('Số điện thoại chưa đúng. Số nước ngoài bắt đầu bằng dấu +.','sdt');
+    if(!v('ngay'))return baoLoi('Vui lòng chọn ngày.','ngay');
+    if(!v('gio'))return baoLoi('Vui lòng chọn giờ đến.','gio');
+    if(!(k>=1&&k<=cd.toiDa&&k%1===0))return baoLoi('Số khách từ 1 đến '+cd.toiDa+'. Đoàn đông hơn vui lòng gọi '+cd.dienThoai+'.','khach');
+    var mon=Object.keys(gioHang).filter(function(t){return gioHang[t]>0}).map(function(t){return{ten:t,sl:gioHang[t]}});
+    if(cd.batBuocMon&&!mon.length&&menu.some(function(m){return m.con}))return baoLoi('Vui lòng chọn ít nhất một món.');
+    var q=new URLSearchParams(location.search),don={id:id,ten:v('ten'),sdt:v('sdt'),ngay:v('ngay'),gio:v('gio'),khach:k,
+      mon:mon,menuLoi:!menu.length,website:v('website'),nguon:[q.get('utm_source'),q.get('utm_campaign')].filter(Boolean).join(' / ')};
+    $('gui').disabled=true;$('gui').textContent='Đang gửi…';
+    // Gửi chuỗi thường (text/plain) vì Apps Script không trả lời bước hỏi trước của trình duyệt
+    (API?fetch(API,{method:'POST',body:JSON.stringify(don)}).then(function(r){return r.json()}):Promise.resolve({ok:true,ma:'CHẠY-THỬ'}))
+    .then(function(r){
+      if(!r.ok){baoLoi(r.loi);return}
+      $('tom').textContent='Mã đơn: '+r.ma+'\n'+don.ngay.split('-').reverse().join('/')+' lúc '+don.gio+', '+k+' khách'+
+        (mon.length?'\n\n'+mon.map(function(m){return m.sl+' x '+m.ten}).join('\n')+'\n'+$('tong').textContent:'');
+      $('f').hidden=$('day').hidden=true;$('xong').hidden=false;window.scrollTo(0,0);$('xong').focus();
+      if(API&&window.fbq)fbq('track','Schedule');
+    }).catch(function(){baoLoi('Mạng đang yếu, chưa rõ đơn đã tới quán chưa. Bấm gửi lại, đơn sẽ không bị trùng.')})
+    .then(function(){$('gui').disabled=false;$('gui').textContent='Gửi đặt bàn'});
+  };
+})();
+</script>
+</body>
+</html>
