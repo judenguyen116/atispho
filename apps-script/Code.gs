@@ -92,6 +92,31 @@ function caiDat() {
   if (!daCo) ScriptApp.newTrigger('guiLaiZalo').timeBased().everyMinutes(5).create();
 }
 
+/* Nút "Atispho" trên thanh menu của Sheet, để quán tự bấm mà không cần mở code */
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Atispho')
+    .addItem('Kiểm tra menu', 'kiemTraMenu').addItem('Gửi thử tin Zalo', 'nutThuZalo').addToUi();
+}
+function nutThuZalo() { SpreadsheetApp.getUi().alert('Zalo: ' + guiZalo_('Tin thử: bot nhận đặt bàn Atispho đang hoạt động.')); }
+function kiemTraMenu() {
+  var loi = loiMenu_();
+  SpreadsheetApp.getUi().alert(loi.length ? 'Cần sửa trong tab Menu:\n\n' + loi.join('\n') :
+    'Menu ổn: ' + docMenu_().length + ' món đang lên web. Khách tải lại trang là thấy bản mới.');
+}
+function loiMenu_() {
+  var loi = [], da = {};
+  SpreadsheetApp.getActive().getSheetByName(TAB_MENU).getDataRange().getValues().forEach(function (r, i) {
+    var ten = String(r[1]).trim(), dong = 'Dòng ' + (i + 1) + ': ';
+    if (!i || !r.slice(0, 5).join('').trim()) return;
+    if (!ten) { loi.push(dong + 'thiếu tên món, đang không lên web'); return; }
+    if (typeof r[3] !== 'number') loi.push(dong + '"' + ten + '" giá phải là số như 89000, đang không lên web');
+    else if (r[3] < 1000) loi.push(dong + '"' + ten + '" giá chỉ ' + r[3] + 'đ, có thiếu số 0 không?');
+    if (da[ten]) loi.push(dong + '"' + ten + '" trùng tên với dòng ' + da[ten]);
+    da[ten] = da[ten] || i + 1;
+  });
+  return loi;
+}
+
 /* Nhắn một tin cho bot (hoặc @nhắc bot trong nhóm) rồi chạy hàm này, xem mã ở Nhật ký thực thi */
 function layChatId() {
   var r = goiZalo_('getUpdates', { timeout: '20' });

@@ -8,10 +8,7 @@
 <!-- Đang chạy thử nên chặn Google. XÓA dòng dưới khi mở cho khách. -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#76231F">
-<script>
-/* DÁN LINK WEB APP CỦA APPS SCRIPT VÀO ĐÂY (kết thúc bằng /exec). Để trống thì trang chạy thử với menu ghi sẵn bên dưới. */
-var API = '';
-</script>
+<script src="../cau-hinh.js"></script>
 <link rel="icon" href="../img/icon.png">
 <link rel="apple-touch-icon" href="../img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,6 +107,7 @@ input,select{width:100%;min-width:0;min-height:48px;padding:10px 12px;font:inher
 
 <script>
 (function(){
+  var API=window.API||'';
   var $=function(i){return document.getElementById(i)}, gioHang={}, menu=[], cd={nhan:true,som:'06:15',muon:'19:30',toiDa:30,dienThoai:'0868.000.419',batBuocMon:true};
   var id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
   var tien=function(n){return n.toLocaleString('vi-VN')+'đ'};
